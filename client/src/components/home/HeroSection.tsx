@@ -1,68 +1,116 @@
-import { Hero_image } from '../../assets'; // Using the standard export, assuming it's the right one
-import { Button } from '../ui/Button';
 import { Link } from 'react-router-dom';
+import { Mentor_dashboard } from '../../assets';
+
+const learnerCategories = ['Academic Tutoring', 'Skill Development', 'Life Coaching'];
+
+const kickerClass = 'text-[11px] md:text-xs font-bold uppercase tracking-[0.16em]';
+const focusRing =
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500';
 
 const HeroSection = () => {
     return (
-        <>
-            {/* defining max width here */}
-            <div className="max-w-7xl mx-auto mt-[5%] px-4">
-                <div className="flex justify-center md:w-[90%] mx-auto lg:w-full mb-10 flex-wrap gap-8 items-center">
-                    <div className="mt-0 md:mt-[50px] w-full md:w-[60%] lg:w-[45%] text-center md:text-left">
-                        {/* Responsive heading */}
-                        <h1 className="text-4xl md:text-5xl font-bold font-poppins tracking-wide leading-tight text-gray-900">
-                            The Virtual Office for <span className="text-[#4A148C]">Independent Mentors</span>
-                            <span className="block mt-3 text-2xl md:text-3xl text-gray-700">
-                                Learn Anything, Succeed Everywhere!
-                            </span>
-                        </h1>
+        <section className="relative overflow-hidden bg-[#FBFAFE]" aria-labelledby="home-hero-title">
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,rgba(74,20,140,0.08),transparent_62%)]"
+            />
 
-                        {/* Responsive paragraph */}
-                        <p className="mt-6 text-gray-600 font-poppins hidden md:block text-lg leading-relaxed">
-                            <span className="text-[#4A148C] font-semibold">EmpowerEd Learnings </span>{" "}
-                            helps independent tutors, coaches, mentors, and skill instructors build,
-                            manage, and grow their education business online with profiles, scheduling,
-                            payments, student communication, discovery, and AI-assisted workflows in one place.
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 md:pt-20 md:pb-20">
+                <div className="max-w-3xl mx-auto text-center">
+                    <p className={`${kickerClass} text-primary-900 mb-4`}>EmpowerEd Learnings</p>
+                    <h1
+                        id="home-hero-title"
+                        className="text-[2.25rem] leading-[1.12] sm:text-5xl lg:text-[3.6rem] font-bold tracking-tight text-gray-900"
+                    >
+                        A virtual office for experts.
+                        <br />
+                        <span className="text-primary-900">A place to find them.</span>
+                    </h1>
+                    <p className="mt-5 text-base md:text-lg text-gray-600 max-w-xl mx-auto">
+                        Business tools for independent mentors. Personal guidance for learners.
+                    </p>
+                </div>
+
+                <div className="grid gap-5 md:grid-cols-2 md:gap-6 mt-10 md:mt-12">
+                    {/* Mentor path */}
+                    <article className="relative bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-[0_9px_27px_rgba(46,10,73,0.05)] transition-shadow duration-200 hover:shadow-[0_14px_36px_rgba(46,10,73,0.09)]">
+                        <span aria-hidden="true" className="absolute top-0 left-6 right-6 h-1 rounded-b-lg bg-primary-900" />
+                        <p className={`${kickerClass} text-primary-900`}>For independent experts</p>
+                        <h2 className="mt-3 text-[1.75rem] sm:text-3xl font-bold tracking-tight text-gray-900">I&apos;m a Mentor</h2>
+                        <p className="mt-3 text-sm sm:text-base text-gray-600 max-w-md md:min-h-[3rem]">
+                            Manage your practice, stay visible, and own your client relationships.
                         </p>
-                        <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-8">
-                            {/* Responsive buttons */}
-                            <Link to="/find-mentor">
-                                <Button
-                                    className="bg-[#4A148C] hover:bg-[#380e6e] px-8 py-4 rounded-full text-white text-sm md:text-lg shadow-lg"
-                                >
-                                    Find Your Perfect Mentor
-                                </Button>
-                            </Link>
-                            <Link to="/work-with-us">
-                                <Button
-                                    className="bg-gradient-to-r from-accent-900 to-orange-500 hover:from-orange-600 hover:to-accent-900 px-8 py-4 rounded-full text-white text-sm md:text-lg shadow-lg"
-                                >
-                                    Join as a Mentor
-                                </Button>
+
+                        <div className="mt-6 mb-5 h-28 sm:h-36 rounded-2xl overflow-hidden border border-gray-100 bg-primary-50">
+                            <img
+                                src={Mentor_dashboard}
+                                alt="EmpowerEd mentor dashboard, Sessions page"
+                                className="w-full h-full object-cover object-left-top"
+                                loading="eager"
+                                decoding="async"
+                            />
+                        </div>
+
+                        <Link
+                            to="/work-with-us"
+                            className={`flex w-full items-center justify-center rounded-full bg-primary-900 px-6 py-3.5 text-sm sm:text-base font-semibold text-white transition-colors duration-150 hover:bg-primary-800 ${focusRing}`}
+                        >
+                            Join as a Mentor
+                        </Link>
+
+                        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+                            <a
+                                href="#virtual-office"
+                                className={`text-primary-900 underline decoration-primary-200 underline-offset-4 hover:decoration-primary-900 rounded ${focusRing}`}
+                            >
+                                See the virtual office
+                            </a>
+                            <Link
+                                to="/book-demo"
+                                className={`text-primary-900 underline decoration-primary-200 underline-offset-4 hover:decoration-primary-900 rounded ${focusRing}`}
+                            >
+                                Book a 15-minute demo
                             </Link>
                         </div>
-                    </div>
+                    </article>
 
-                    {/* div for the image */}
-                    <div className="relative pt-5">
-                        <img loading="eager" decoding="async" fetchPriority="high"
-                            src={Hero_image}
-                            alt="Hero Section"
-                            className="object-cover rounded-3xl h-[280px] w-[280px] sm:h-[320px] sm:w-[320px] md:h-[360px] md:w-[360px] lg:h-[400px] lg:w-[400px] shadow-2xl"
-                        />
-                        <p className="text-center mt-4 font-poppins"></p>
-                    </div>
-                    <div>
-                        <p className="mt-5 text-gray-600 p-5 text-center font-poppins block md:hidden text-lg leading-relaxed">
-                            <span className="text-[#4A148C] font-semibold">EmpowerEd Learnings </span>
-                            helps independent tutors, coaches, mentors, and skill instructors build,
-                            manage, and grow their education business online with profiles, scheduling,
-                            payments, student communication, discovery, and AI-assisted workflows in one place.
+                    {/* Learner path */}
+                    <article className="relative bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-[0_9px_27px_rgba(46,10,73,0.05)] transition-shadow duration-200 hover:shadow-[0_14px_36px_rgba(46,10,73,0.09)]">
+                        <span aria-hidden="true" className="absolute top-0 left-6 right-6 h-1 rounded-b-lg bg-[#F8BE30]" />
+                        <p className={`${kickerClass} text-[#8F6400]`}>For learners and families</p>
+                        <h2 className="mt-3 text-[1.75rem] sm:text-3xl font-bold tracking-tight text-gray-900">I&apos;m a Learner</h2>
+                        <p className="mt-3 text-sm sm:text-base text-gray-600 max-w-md md:min-h-[3rem]">
+                            Find the right tutor, coach or instructor for your goals.
                         </p>
-                    </div>
+
+                        <ul
+                            aria-label="What you can find"
+                            className="mt-6 mb-5 h-28 sm:h-36 rounded-2xl bg-[#FFF9E9] flex flex-wrap content-center justify-center gap-2 px-4 py-3"
+                        >
+                            {learnerCategories.map((category) => (
+                                <li
+                                    key={category}
+                                    className="rounded-full border border-[#ECDAB5] bg-white px-3 py-2 text-xs sm:text-sm text-[#523F23] whitespace-nowrap"
+                                >
+                                    {category}
+                                </li>
+                            ))}
+                        </ul>
+
+                        <Link
+                            to="/find-mentor"
+                            className={`flex w-full items-center justify-center rounded-full bg-[#F8BE30] px-6 py-3.5 text-sm sm:text-base font-semibold text-gray-900 transition-colors duration-150 hover:bg-[#FFCD43] ${focusRing}`}
+                        >
+                            Find Your Perfect Mentor
+                        </Link>
+
+                        <p className="mt-4 text-center text-xs sm:text-sm text-gray-500">
+                            Explore 25-minute introductory sessions where available.
+                        </p>
+                    </article>
                 </div>
             </div>
-        </>
+        </section>
     );
 };
 

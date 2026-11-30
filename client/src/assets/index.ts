@@ -5,12 +5,6 @@ export { default as second_overlay } from "./images/our-approch/second_overlay.s
 export { default as approach_step1 } from "./images/our-approch/Approach_step1.webp";
 export { default as approach_step2 } from "./images/our-approch/Approach_step2.webp";
 export { default as approach_step3 } from "./images/our-approch/Approach_step3.webp";
-export { default as Hero_image } from "./images/homePage/HeroSection.webp";
-export { default as Review_image } from "./images/homePage/Reviewer.webp";
-export { default as Bottom_card1 } from "./images/homePage/Bottom_card1.webp";
-export { default as Bottom_card2 } from "./images/homePage/Bottom_card2.webp";
-export { default as Bottom_card3 } from "./images/homePage/Bottom_card3.webp";
-export { default as Bottom_card4 } from "./images/homePage/Bottom_card4.webp";
 export { default as HeroSection_image } from "./images/testonimals/heroSection_image.webp";
 export { default as Testimonial_image1 } from "./images/testonimals/Reviewer_pic.webp";
 export { default as B_section1 } from "./images/testonimals/B_section1.webp";
@@ -214,3 +208,4 @@ export { default as completed_lessonsStudent } from "./images/student-dashboard/
 export { default as book_newLesson } from "./images/student-dashboard/book_newLesson.svg";
 export { default as Buy_newCourseQuestions } from "./images/student_questions/student-question-dashboard.webp";
 export { default as locked_video } from "./images/courses/locked-video.svg";
+export { default as Mentor_dashboard } from "./images/homePage/mentor-dashboard.webp";
